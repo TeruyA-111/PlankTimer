@@ -15,6 +15,7 @@ import SwiftUI
 import Combine
 import AVFoundation
 import AudioToolbox
+import UIKit
 
 // MARK: - Theme
 
@@ -221,6 +222,7 @@ final class PlankTimerViewModel: ObservableObject {
         announcedIndex = -1
         isPaused = false
         screen = .running
+        UIApplication.shared.isIdleTimerDisabled = true
         enterPhase(0)
         startTicking()
     }
@@ -230,10 +232,12 @@ final class PlankTimerViewModel: ObservableObject {
         if isPaused {
             isPaused = false
             phaseEndDate = Date().addingTimeInterval(remainingAtPause)
+            UIApplication.shared.isIdleTimerDisabled = true
         } else {
             isPaused = true
             remainingAtPause = phaseEndDate.timeIntervalSinceNow
             synthesizer.stopSpeaking(at: .immediate)
+            UIApplication.shared.isIdleTimerDisabled = false
         }
     }
 
@@ -241,6 +245,7 @@ final class PlankTimerViewModel: ObservableObject {
         timer?.invalidate()
         timer = nil
         synthesizer.stopSpeaking(at: .immediate)
+        UIApplication.shared.isIdleTimerDisabled = false
         screen = .setup
         isPaused = false
     }
@@ -377,6 +382,7 @@ final class PlankTimerViewModel: ObservableObject {
     private func finish() {
         timer?.invalidate()
         timer = nil
+        UIApplication.shared.isIdleTimerDisabled = false
         screen = .finished
         beep(1025)
         speak("お疲れさまでした。メニュー完了です")
