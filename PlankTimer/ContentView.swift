@@ -6,7 +6,7 @@
 //  make sure "Copy items if needed" + your app target are checked).
 //  Then in your App.swift, make sure the root view is `ContentView()`.
 //
-//  - Auto: fixed 8-exercise YouTube-style menu (1 lap, 10s prep, 10s rest)
+//  - Auto: fixed 10-exercise menu, all 30s (1 lap, 10s prep, 10s rest)
 //  - Custom: configurable work / rest / sets (persisted via @AppStorage)
 //  - Circular progress ring, voice (ja-JP), pause / resume / reset
 //
@@ -62,14 +62,16 @@ enum WorkoutMenu {
     static let autoRestSeconds = 10
 
     static let autoExercises: [ExerciseStep] = [
-        ExerciseStep(id: 1, name: "フルプランク", seconds: 60, announcement: "フルプランク", imageName: "full-plank"),
+        ExerciseStep(id: 1, name: "フルプランク", seconds: 30, announcement: "フルプランク", imageName: "full-plank"),
         ExerciseStep(id: 2, name: "エルボープランク", seconds: 30, announcement: "エルボープランク", imageName: "elbow-plank"),
-        ExerciseStep(id: 3, name: "足上げプランク（右）", seconds: 30, announcement: "足上げプランク、右", imageName: "leg-raise-right"),
-        ExerciseStep(id: 4, name: "足上げプランク（左）", seconds: 30, announcement: "足上げプランク、左", imageName: "leg-raise-left"),
-        ExerciseStep(id: 5, name: "ライトサイドプランク", seconds: 30, announcement: "ライトサイドプランク", imageName: "side-plank-right"),
-        ExerciseStep(id: 6, name: "レフトサイドプランク", seconds: 30, announcement: "レフトサイドプランク", imageName: "side-plank-left"),
-        ExerciseStep(id: 7, name: "エルボープランク", seconds: 60, announcement: "エルボープランク", imageName: "elbow-plank"),
-        ExerciseStep(id: 8, name: "フルプランク", seconds: 30, announcement: "フルプランク", imageName: "full-plank"),
+        ExerciseStep(id: 3, name: "ワイドスタンスプランク", seconds: 30, announcement: "ワイドスタンスプランク", imageName: "wide-stance-plank"),
+        ExerciseStep(id: 4, name: "足上げプランク（右）", seconds: 30, announcement: "足上げプランク、右", imageName: "leg-raise-right"),
+        ExerciseStep(id: 5, name: "足上げプランク（左）", seconds: 30, announcement: "足上げプランク、左", imageName: "leg-raise-left"),
+        ExerciseStep(id: 6, name: "サイドプランク（右）", seconds: 30, announcement: "サイドプランク、右", imageName: "side-plank-right"),
+        ExerciseStep(id: 7, name: "サイドプランク（左）", seconds: 30, announcement: "サイドプランク、左", imageName: "side-plank-left"),
+        ExerciseStep(id: 8, name: "リバースプランク", seconds: 30, announcement: "リバースプランク", imageName: "elbow-reverse-plank"),
+        ExerciseStep(id: 9, name: "エルボープランク", seconds: 30, announcement: "エルボープランク", imageName: "elbow-plank"),
+        ExerciseStep(id: 10, name: "フルプランク", seconds: 30, announcement: "フルプランク", imageName: "full-plank"),
     ]
 
     static var autoWorkSeconds: Int {
@@ -443,7 +445,7 @@ struct SetupView: View {
                         .font(.system(size: 30, weight: .bold, design: .rounded))
                         .foregroundStyle(Theme.accent)
                     Text(vm.mode == .auto
-                         ? "決まった8種目を、1周だけ行います。"
+                         ? "決まった10種目を、1周だけ行います。"
                          : "ワーク・休憩・セット数を自分で決めます。")
                         .font(.subheadline)
                         .foregroundStyle(Theme.muted)
